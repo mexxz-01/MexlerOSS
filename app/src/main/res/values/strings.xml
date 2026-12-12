@@ -125,7 +125,7 @@
     <string name="permissions_is_not_granted">Permissions not granted</string>
     <string name="permissions_check_again">Check again</string>
     <string name="device_is_not_supported">Your device isn\'t supported.</string>
-    <string name="support_only_64bit">Stryker needs a 64-bit device.</string>
+    <string name="support_only_64bit">MexlerOSS needs a 64-bit device.</string>
     <string name="notification_channel_updater">Updater</string>
     <string name="downloading_core">Downloading core…</string>
     <string name="installing_core">Installing core…</string>
@@ -594,11 +594,11 @@ manager</string>
     <string name="core_mgr_section_source">Source</string>
     <string name="core_mgr_section_search">Search</string>
     <string name="core_mgr_section_packages">Packages</string>
-    <string name="core_mgr_source_apk">APT (Debian)</string>
+    <string name="core_mgr_source_apk">APT (Kali Linux)</string>
     <string name="core_mgr_source_pip">Python (pip)</string>
     <string name="core_mgr_apk_short">apt</string>
     <string name="core_mgr_pip_short">pip</string>
-    <string name="core_mgr_search_hint_apk">Search Debian packages</string>
+    <string name="core_mgr_search_hint_apk">Search Kali packages</string>
     <string name="core_mgr_search_hint_pip">Install Python package</string>
     <string name="core_mgr_status_loading">Loading…</string>
     <string name="core_mgr_status_updating">apt update…</string>
@@ -770,7 +770,7 @@ manager</string>
     <string name="payload_invalid">Fill all four fields first</string>
 
     <string name="hydra_install_title">HTC-Hydra</string>
-    <string name="hydra_install_subtitle">Multi-protocol bruteforcer · pulled from the Debian repos into the toolset</string>
+    <string name="hydra_install_subtitle">Multi-protocol bruteforcer · pulled from the Kali Linux repos into the toolset</string>
     <string name="hydra_section_status">Status</string>
     <string name="hydra_section_stages">Stages</string>
     <string name="hydra_section_log">Live log</string>
@@ -1381,7 +1381,7 @@ manager</string>
     <string name="vm_stats_cpu">VM CPU</string>
     <string name="vm_stats_ram">VM RAM</string>
     <string name="vm_boot_elapsed">%1$02d:%2$02d</string>
-    <string name="local_location_rationale">Location access lets Stryker read the BSSID, so the router MAC and vendor appear in the scan.</string>
+    <string name="local_location_rationale">Location access lets MexlerOSS read the BSSID, so the router MAC and vendor appear in the scan.</string>
     <string name="vm_stat_cpu">CPU load</string>
     <string name="vm_stat_ram">Memory</string>
     <string name="vm_stat_placeholder">—</string>

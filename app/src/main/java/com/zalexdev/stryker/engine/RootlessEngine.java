@@ -95,7 +95,7 @@ public final class RootlessEngine implements GuestEngine {
         out.add(new Artifact("bundled", "libslirp (ships in the app)", RootlessPaths.libslirp(app), false));
         out.add(new Artifact("kernel", "Kernel", RootlessPaths.kernel(app), false));
         out.add(new Artifact("initrd", "Initrd", RootlessPaths.initrd(app), false));
-        out.add(new Artifact("rootfs", "Debian image", RootlessPaths.rootfs(app), true));
+        out.add(new Artifact("rootfs", "Kali Linux image", RootlessPaths.rootfs(app), true));
         return out;
     }
 

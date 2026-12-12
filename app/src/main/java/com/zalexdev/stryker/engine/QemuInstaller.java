@@ -176,7 +176,7 @@ public final class QemuInstaller {
             stage(p, Stage.DECOMPRESSING_ROOTFS);
             File rootfs = RootlessPaths.rootfs(context);
             if (rootfs.isFile()) {
-                log(p, 1, "Debian image already present — keeping it");
+                log(p, 1, "Kali Linux image already present — keeping it");
                 stage(p, Stage.FINALIZING);
                 ensureMinimumDisk(context, p);
                 return verify(context, p, target);

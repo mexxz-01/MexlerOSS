@@ -18,7 +18,7 @@
     <string name="intro_caps_title">Checking
 this device</string>
 
-    <string name="intro_engine_title">How Stryker\nruns</string>
+    <string name="intro_engine_title">How MexlerOSS\nruns</string>
     <string name="intro_engine_body">Already chosen for this device. Change it only if you know why.</string>
 
     <string name="intro_perms_title">Two\npermissions</string>
@@ -36,14 +36,14 @@ this device</string>
     <string name="intro_action_start">Get started</string>
     <string name="intro_action_grant">Grant access</string>
     <string name="intro_action_install">Install</string>
-    <string name="intro_action_launch">Launch Stryker</string>
+    <string name="intro_action_launch">Launch MexlerOSS</string>
     <string name="intro_action_retry">Try again</string>
 
     <string name="intro_show_details">View log</string>
 
-    <string name="final_guest_body">The Debian guest is up. A USB adapter attaches to it automatically.</string>
+    <string name="final_guest_body">The Kali Linux guest is up. A USB adapter attaches to it automatically.</string>
     <string name="final_guest_shell">Open the guest shell from the dashboard.</string>
-    <string name="final_chroot_body">The Debian toolset is mounted at %1$s.</string>
+    <string name="final_chroot_body">The Kali Linux toolset is mounted at %1$s.</string>
     <string name="final_chroot_shell">Open a shell from the dashboard.</string>
 
     <string name="consent_authorized">I use this tool for authorized testing only</string>

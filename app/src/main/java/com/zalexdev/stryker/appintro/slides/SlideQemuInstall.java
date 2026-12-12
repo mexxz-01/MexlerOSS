@@ -131,7 +131,7 @@ public class SlideQemuInstall extends Fragment implements IntroPage {
         failed = false;
         offline = false;
         refreshChrome();
-        log(LogLevel.INFO, "Stryker " + BuildConfig.VERSION_NAME + " · build " + BuildConfig.VERSION_CODE);
+        log(LogLevel.INFO, "MexlerOSS " + BuildConfig.VERSION_NAME + " · build " + BuildConfig.VERSION_CODE);
 
         runOnUi(() -> {
             progress.setVisibility(View.VISIBLE);

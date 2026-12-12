@@ -159,7 +159,7 @@ public final class UmlEngine implements GuestEngine {
     public List<Artifact> requiredArtifacts() {
         List<Artifact> out = new ArrayList<>();
         out.add(new Artifact("bundled", "Kernel (ships in the app)", kernel(), false));
-        out.add(new Artifact("rootfs", "Debian image", rootfs(), true));
+        out.add(new Artifact("rootfs", "Kali Linux image", rootfs(), true));
         return out;
     }
 
@@ -170,7 +170,7 @@ public final class UmlEngine implements GuestEngine {
         if (!stub().exists())       out.add("libstub.so (the address-space stub)");
         if (!umnet().canExecute())  out.add("libumnet.so (networking)");
         if (!passt().canExecute())  out.add("libpasst.so (networking)");
-        if (!rootfs().isFile())     out.add("rootfs.img (the Debian image)");
+        if (!rootfs().isFile())     out.add("rootfs.img (the Kali Linux image)");
         return out;
     }
 
