@@ -112,6 +112,16 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         core = new Core(this);
         com.zalexdev.stryker.logger.LogStore.from(getApplicationContext());
+        new Thread(() -> {
+            boolean alive = com.zalexdev.stryker.utils.ShizukuHelper.isBinderAlive();
+            boolean granted = com.zalexdev.stryker.utils.ShizukuHelper.hasPermission();
+            int uid = com.zalexdev.stryker.utils.ShizukuHelper.getUid();
+            android.util.Log.i("MexlerShizuku", "alive=" + alive + " granted=" + granted + " uid=" + uid);
+            if (alive && granted) {
+                java.util.ArrayList<String> out = core.customCommand("id", true);
+                android.util.Log.i("MexlerShizuku", "shizuku id=" + out);
+            }
+        }, "shizuku-probe").start();
         setContentView(R.layout.activity_main);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             String NOTIFICATION_PERMISSION = Manifest.permission.POST_NOTIFICATIONS;

@@ -158,6 +158,11 @@ public class KaliToolsFragment extends Fragment {
         String extra = flagsInput.getText() == null ? "" : flagsInput.getText().toString().trim();
 
         boolean targetOptional = spec.androidSide || "Wifite".equals(spec.title) || "Hashcat".equals(spec.title);
+        if (spec.androidSide && ShizukuHelper.isBinderAlive() && !ShizukuHelper.hasPermission()) {
+            ShizukuHelper.requestPermission();
+            Toast.makeText(context, "Grant Shizuku permission, then tap Run Tool again", Toast.LENGTH_SHORT).show();
+            return;
+        }
         if (!targetOptional && rawTarget.isEmpty()) {
             Toast.makeText(context, "Enter a target URL, domain, IP, or keyword", Toast.LENGTH_SHORT).show();
             return;
