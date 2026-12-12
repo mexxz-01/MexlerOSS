@@ -11,12 +11,12 @@
     android:background="@color/colorPrimary"
     android:orientation="horizontal">
     <ImageView
-      android:layout_width="30dp"
+      android:layout_width="32dp"
       android:layout_gravity="center"
-      android:src="@drawable/logowhite"
+      android:src="@drawable/ic_mexler_term_fg"
       android:background="@color/colorPrimary"
       android:layout_marginStart="10dp"
-      android:layout_height="30dp"/>
+      android:layout_height="32dp"/>
   <androidx.appcompat.widget.Toolbar
     android:id="@+id/terminal_toolbar"
     android:layout_width="match_parent"

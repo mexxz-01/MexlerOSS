@@ -273,6 +273,13 @@ public class TerminalSession extends TerminalOutput {
         InputStream in;
         OutputStream out;
         try {
+          byte[] banner = ("\r\n\033[1;36m  ╔══════════════════════════════════════════════════╗\033[0m\r\n"
+              + "\033[1;36m  ║\033[1;37m   MexlerOSS · Kali Linux (arm64) Terminal        \033[1;36m║\033[0m\r\n"
+              + "\033[1;36m  ║\033[1;32m   Welcome user! This app is made by mexxxz-01    \033[1;36m║\033[0m\r\n"
+              + "\033[1;36m  ╚══════════════════════════════════════════════════╝\033[0m\r\n\r\n")
+              .getBytes(StandardCharsets.UTF_8);
+          mProcessToTerminalIOQueue.write(banner, 0, banner.length);
+          mMainThreadHandler.sendEmptyMessage(MSG_NEW_INPUT);
           if (ssh) {
             RemoteShellFactory factory = sRemoteShellFactory;
             if (factory == null) throw new IllegalStateException("no remote shell factory registered");
@@ -304,8 +311,8 @@ public class TerminalSession extends TerminalOutput {
             out = sock.getOutputStream();
           }
         } catch (Exception e) {
-          byte[] msg = ("\r\n[Cannot reach VM console (" + label
-              + ") — is the VM booted? Start it from the dashboard.]\r\n")
+          byte[] msg = ("\r\n[MexlerOSS VM console (" + label
+              + ") is not booted yet — start the Kali VM from Dashboard first.]\r\n")
               .getBytes(StandardCharsets.UTF_8);
           mProcessToTerminalIOQueue.write(msg, 0, msg.length);
           mMainThreadHandler.sendEmptyMessage(MSG_NEW_INPUT);
