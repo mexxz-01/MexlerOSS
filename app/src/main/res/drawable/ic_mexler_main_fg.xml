@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer cyber hexagon -->
+    <path
+        android:pathData="M54,18 L84,35.3 L84,70.7 L54,88 L24,70.7 L24,35.3 Z"
+        android:strokeWidth="3.2"
+        android:strokeColor="#00E5FF"
+        android:fillColor="#111C33" />
+
+    <!-- Inner accent ring -->
+    <path
+        android:pathData="M54,23.5 L79,38 L79,68 L54,82.5 L29,68 L29,38 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#38BDF8"
+        android:fillColor="#00000000" />
+
+    <!-- Bold geometric M -->
+    <path
+        android:pathData="M36,68 L36,41 L43.5,41 L54,55.5 L64.5,41 L72,41 L72,68 L65,68 L65,51.5 L54,65.5 L43,51.5 L43,68 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Cyan apex dot -->
+    <path
+        android:pathData="M54,28 L57,33 L51,33 Z"
+        android:fillColor="#00E5FF" />
+</vector>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Terminal window frame -->
+    <path
+        android:pathData="M24,30 C24,26.7 26.7,24 30,24 L78,24 C81.3,24 84,26.7 84,30 L84,78 C84,81.3 81.3,84 78,84 L30,84 C26.7,84 24,81.3 24,78 Z"
+        android:strokeWidth="3"
+        android:strokeColor="#00E5FF"
+        android:fillColor="#0B1120" />
+
+    <!-- Top bar divider -->
+    <path
+        android:pathData="M25,36 L83,36"
+        android:strokeWidth="2"
+        android:strokeColor="#1E3A5F" />
+
+    <!-- Window dots -->
+    <path android:pathData="M31,30 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" android:fillColor="#FF5F56" />
+    <path android:pathData="M38,30 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" android:fillColor="#FFBD2E" />
+    <path android:pathData="M45,30 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" android:fillColor="#27C93F" />
+
+    <!-- Prompt chevron > -->
+    <path
+        android:pathData="M34,47 L46,56 L34,65"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeColor="#00FFA3"
+        android:fillColor="#00000000" />
+
+    <!-- Underscore cursor _ -->
+    <path
+        android:pathData="M51,65 L68,65"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#00E5FF" />
+
+    <!-- Small M badge -->
+    <path
+        android:pathData="M62,45 L62,55 L65,55 L65,49 L68.5,53.5 L72,49 L72,55 L75,55 L75,45 L72,45 L68.5,49.5 L65,45 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

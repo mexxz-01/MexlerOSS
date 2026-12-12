@@ -20,6 +20,11 @@ export PATH=$STRYKER_FILES/usr/bin:$STRYKER_FILES/usr/sbin:/sbin:/system/bin:/sy
 
 clear
 
+printf '\033[1;36m  ╔══════════════════════════════════════════════════╗\033[0m\n'
+printf '\033[1;36m  ║\033[1;37m   MexlerOSS · Kali Linux (arm64) Terminal        \033[1;36m║\033[0m\n'
+printf '\033[1;36m  ║\033[1;32m   Welcome user! This app is made by mexxxz-01    \033[1;36m║\033[0m\n'
+printf '\033[1;36m  ╚══════════════════════════════════════════════════╝\033[0m\n\n'
+
 # Rootless (QEMU) engine: no root, no chroot. Attach to the guest shell over the SLIRP-forwarded
 # loopback ports.
 #
@@ -32,7 +37,7 @@ clear
 # the local PTY here and push the geometry across.
 if [ -e "$ROOTLESS_FLAG" ]; then
     BB=$STRYKER_FILES/busybox
-    echo "[*] Connecting to Stryker rootless VM..."
+    echo "[*] Connecting to MexlerOSS Kali VM..."
     probe() { "$BB" nc -w 1 127.0.0.1 "$1" </dev/null >/dev/null 2>&1; }
     port=""
     i=0
@@ -123,7 +128,12 @@ if [ -e "$ROOTLESS_FLAG" ]; then
         "$BB" stty raw -echo 2>/dev/null
         trap '"$BB" stty sane 2>/dev/null' EXIT INT TERM HUP
         {
-            printf 'stty rows %s cols %s 2>/dev/null; export TERM=%s COLUMNS=%s LINES=%s; clear\n' \
+            printf 'stty rows %s cols %s 2>/dev/null; export TERM=%s COLUMNS=%s LINES=%s; clear
+
+printf '\033[1;36m  ╔══════════════════════════════════════════════════╗\033[0m\n'
+printf '\033[1;36m  ║\033[1;37m   MexlerOSS · Kali Linux (arm64) Terminal        \033[1;36m║\033[0m\n'
+printf '\033[1;36m  ║\033[1;32m   Welcome user! This app is made by mexxxz-01    \033[1;36m║\033[0m\n'
+printf '\033[1;36m  ╚══════════════════════════════════════════════════╝\033[0m\n\n'\n' \
                 "$rows" "$cols" "$term" "$cols" "$rows"
             "$BB" cat
         } | "$BB" nc 127.0.0.1 1051

@@ -169,6 +169,11 @@ public class CoreManager extends Fragment {
         registerToolReceiver();
         refreshToolRows();
 
+        View downloadFeaturesBtn = view.findViewById(R.id.cm_download_features);
+        if (downloadFeaturesBtn != null) {
+            downloadFeaturesBtn.setOnClickListener(v -> showSupportedToolsDialog());
+        }
+
         String savedQuery = core.getString("cm_search");
         if (savedQuery != null && !savedQuery.isEmpty()) search.setText(savedQuery);
         switchSource(!"pip".equals(core.getString("cm_source")));
@@ -290,6 +295,73 @@ public class CoreManager extends Fragment {
         searchLayout.setEndIconDrawable(AppCompatResources.getDrawable(context,
                 toPkg ? R.drawable.search : R.drawable.download));
         reloadInstalled();
+    }
+
+    private void showSupportedToolsDialog() {
+        final String[] pkgNames = {
+                "metasploit-framework", "nuclei", "hydra", "exploitdb", "nmap",
+                "sqlmap", "nikto", "gobuster", "ffuf", "whatweb", "wafw00f",
+                "wifite", "bettercap", "responder", "john", "hashcat",
+                "enum4linux-ng", "smbclient", "proxychains4", "tor", "seclists"
+        };
+        final String[] labels = {
+                "Metasploit Framework (exploitation)",
+                "Nuclei (web vulnerability scanner)",
+                "Hydra (login bruteforcer)",
+                "ExploitDB / SearchSploit",
+                "Nmap (network & port scanner)",
+                "SQLMap (SQL injection)",
+                "Nikto (web server scanner)",
+                "Gobuster (dir/DNS brute-forcer)",
+                "ffuf (fast web fuzzer)",
+                "WhatWeb (web fingerprinting)",
+                "WAFW00F (WAF detector)",
+                "Wifite (automated Wi-Fi audit)",
+                "Bettercap (MITM & network audit)",
+                "Responder (LLMNR/NBT-NS poisoner)",
+                "John the Ripper (password cracker)",
+                "Hashcat (hash recovery)",
+                "enum4linux-ng (SMB enumeration)",
+                "smbclient (SMB/CIFS client)",
+                "ProxyChains4 (proxy chaining)",
+                "Tor (anonymity routing)",
+                "SecLists (wordlists & payloads)"
+        };
+        final boolean[] checked = new boolean[pkgNames.length];
+        new MaterialAlertDialogBuilder(context)
+                .setTitle("Download Kali Tools & Features")
+                .setMultiChoiceItems(labels, checked, (d, which, isChecked) -> checked[which] = isChecked)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton("Install Selected", (d, w) -> {
+                    ArrayList<String> toInstall = new ArrayList<>();
+                    for (int i = 0; i < pkgNames.length; i++) {
+                        if (checked[i]) toInstall.add(pkgNames[i]);
+                    }
+                    if (toInstall.isEmpty()) {
+                        toaster("Select at least one tool");
+                        return;
+                    }
+                    installSelectedKaliTools(toInstall);
+                })
+                .show();
+    }
+
+    private void installSelectedKaliTools(ArrayList<String> pkgs) {
+        final String joined = TextUtils.join(" ", pkgs);
+        freezeUi();
+        sourceStatus.setText("Installing: " + joined);
+        toaster("Installing " + pkgs.size() + " Kali tool(s)...");
+        new Thread(() -> {
+            String cmd = TextUtils.join("; ", Apt.env())
+                    + "; apt-get update -qq && apt-get install -y --no-install-recommends " + joined;
+            core.customChrootCommand(cmd);
+            ui(() -> {
+                unfreezeUi();
+                toaster("Finished installing: " + joined);
+                reloadInstalled();
+                refreshToolRows();
+            });
+        }, "kali-tools-install").start();
     }
 
     private void reloadInstalled() {

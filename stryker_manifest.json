@@ -13,24 +13,24 @@
       "sha256": "faa4b256819818360945d8fecc8f05f0f158a76e6a61feb8eff66308c32b3341",
       "size": 140633600
     },
-    "debian": {
+    "kali": {
       "min_version_code": 600,
-      "version": "chroot-debian-trixie",
-      "note": "Debian trixie arm64, same rootfs the rootless VM boots. arm64-v8a only.",
+      "version": "chroot-kali-rolling",
+      "note": "Kali Linux rolling arm64, same rootfs the rootless VM boots. arm64-v8a only.",
       "chroot64": {
         "url": "https://github.com/mexxz-01/MexlerOSS/releases/download/chroot-main/chroot64-kali.tar.gz",
-        "sha256": "bb27ba9f063dc8000eef947db36df1c0b96f1ec56edb36519a24b7f0ec9b030c",
-        "size": 237502035
+        "sha256": "2fdeb59ef3486a9ef1efea1d6bcfac00b5a0a9354f61a574a95047a8cd199fe0",
+        "size": 2088649400
       }
     },
-    "debian_v2": {
+    "kali_v2": {
       "min_version_code": 650,
-      "version": "chroot-debian-trixie-uml",
-      "note": "Debian trixie arm64, same tree as rootless-650. arm64-v8a only.",
+      "version": "chroot-kali-rolling-uml",
+      "note": "Kali Linux rolling arm64, same tree as rootless-650. arm64-v8a only.",
       "chroot64": {
-        "url": "https://github.com/mexxz-01/MexlerOSS/releases/download/chroot-650/chroot64-kali.tar.gz",
-        "sha256": "c67549857b7741e5f2c809e701c6f5cfcacb971fe4a76ad166fecb7b2d4a9d74",
-        "size": 296674820
+        "url": "https://github.com/mexxz-01/MexlerOSS/releases/download/chroot-main/chroot64-kali.tar.gz",
+        "sha256": "2fdeb59ef3486a9ef1efea1d6bcfac00b5a0a9354f61a574a95047a8cd199fe0",
+        "size": 2088649400
       }
     }
   },
@@ -59,8 +59,8 @@
     },
     "rootfs": {
       "url": "https://github.com/mexxz-01/MexlerOSS/releases/download/rootless-main/rootfs.imgz",
-      "sha256": "f80c2b1e2433c3036aa745da2a5935cf5dd61b65b17bbeabae87b49bd68a12ef",
-      "size": 427974567
+      "sha256": "54b7cd4bdc9035de69abcd2bf1c69f79e03ad69ee3eb7c5b96202c6db673271a",
+      "size": 2103793421
     }
   },
   "app": {
@@ -147,8 +147,8 @@
     },
     "rootfs": {
       "url": "https://github.com/mexxz-01/MexlerOSS/releases/download/rootless-650/rootfs.imgz",
-      "sha256": "dfa844f8b9cebe121b60ecdb4da9c41ffd701430b2c9d0f6bdc90c66d2c26c82",
-      "size": 321664844
+      "sha256": "54b7cd4bdc9035de69abcd2bf1c69f79e03ad69ee3eb7c5b96202c6db673271a",
+      "size": 2103793421
     },
     "uml_kernel": {
       "url": "https://github.com/mexxz-01/MexlerOSS/releases/download/rootless-650/linux-uml",
