@@ -33,30 +33,50 @@ public class KaliToolsFragment extends Fragment {
     private static final class ToolSpec {
         final String title;
         final String pkg;
-        final String bin;
         final String desc;
         final boolean androidSide;
 
-        ToolSpec(String title, String pkg, String bin, String desc, boolean androidSide) {
+        ToolSpec(String title, String pkg, String desc, boolean androidSide) {
             this.title = title;
             this.pkg = pkg;
-            this.bin = bin;
             this.desc = desc;
             this.androidSide = androidSide;
         }
     }
 
     private static final ToolSpec[] TOOLS = {
-            new ToolSpec("SQLMap", "sqlmap", "sqlmap", "Automated SQL injection detection & database audit", false),
-            new ToolSpec("Nikto", "nikto", "nikto", "Web server misconfiguration & vulnerability scanner", false),
-            new ToolSpec("Gobuster", "gobuster", "gobuster", "Directory & file brute-forcing using SecLists", false),
-            new ToolSpec("ffuf", "ffuf", "ffuf", "High-speed web fuzzer for hidden endpoints", false),
-            new ToolSpec("WhatWeb", "whatweb", "whatweb", "CMS, framework & server technology fingerprinting", false),
-            new ToolSpec("WAFW00F", "wafw00f", "wafw00f", "Web Application Firewall (WAF) detection", false),
-            new ToolSpec("DNSenum", "dnsenum", "dnsenum", "DNS record & subdomain enumeration", false),
-            new ToolSpec("TLS Audit", "openssl", "openssl", "Inspect target SSL/TLS certificate chain", false),
-            new ToolSpec("Whois/Dig", "dnsutils", "dig", "Domain WHOIS and DNS record lookup", false),
-            new ToolSpec("Shizuku / Sys", "", "id", "Android UID, Shizuku status, interfaces & OS info", true)
+            // Web & API
+            new ToolSpec("SQLMap", "sqlmap", "Automated SQL injection detection & database takeover", false),
+            new ToolSpec("Nikto", "nikto", "Web server misconfiguration & vulnerability scanner", false),
+            new ToolSpec("Gobuster", "gobuster", "Directory, file & DNS brute-forcing with SecLists", false),
+            new ToolSpec("ffuf", "ffuf", "Fast web fuzzer for hidden routes & parameters", false),
+            new ToolSpec("Nuclei", "nuclei", "Template-based web & CVE vulnerability scanner", false),
+            new ToolSpec("WhatWeb", "whatweb", "CMS, framework & server technology fingerprinting", false),
+            new ToolSpec("WAFW00F", "wafw00f", "Web Application Firewall (WAF) detection", false),
+            new ToolSpec("WPScan", "wpscan", "WordPress security & plugin vulnerability scanner", false),
+            new ToolSpec("Dirb", "dirb", "Recursive web content & directory scanner", false),
+            // Network & Enumeration
+            new ToolSpec("Nmap Service", "nmap", "Aggressive service version & default script scan", false),
+            new ToolSpec("Masscan", "masscan", "High-speed TCP port scanner", false),
+            new ToolSpec("enum4linux-ng", "enum4linux-ng", "Windows/Samba SMB share & user enumeration", false),
+            new ToolSpec("Responder", "responder", "LLMNR, NBT-NS & mDNS network analyzer", false),
+            new ToolSpec("Bettercap", "bettercap", "Network recon, BLE & MITM framework", false),
+            new ToolSpec("SSLScan", "sslscan", "TLS/SSL cipher suite & certificate audit", false),
+            // DNS & OSINT
+            new ToolSpec("DNSenum", "dnsenum", "DNS records, zone transfer & subdomain enumeration", false),
+            new ToolSpec("Fierce", "fierce", "Domain & non-contiguous IP space scanner", false),
+            new ToolSpec("theHarvester", "theharvester", "OSINT email, subdomain & host collector", false),
+            new ToolSpec("TLS Audit", "openssl", "Inspect target SSL/TLS certificate chain", false),
+            new ToolSpec("Whois/Dig", "dnsutils", "Domain WHOIS and DNS record lookup", false),
+            // Wireless & Cracking
+            new ToolSpec("Wifite", "wifite", "Automated wireless auditing (monitor-mode adapter)", false),
+            new ToolSpec("John", "john", "John the Ripper password & hash auditor", false),
+            new ToolSpec("Hashcat", "hashcat", "High-speed hash recovery & benchmark", false),
+            new ToolSpec("Hydra", "hydra", "Multi-protocol online login auditor", false),
+            // Exploitation & Proxy
+            new ToolSpec("SearchSploit", "exploitdb", "Search offline Exploit-DB for target/keyword", false),
+            new ToolSpec("ProxyChains4", "proxychains4", "Route Kali tools through SOCKS/Tor proxies", false),
+            new ToolSpec("Shizuku / Sys", "", "Android UID, Shizuku status, interfaces & OS info", true)
     };
 
     private Core core;
@@ -137,8 +157,9 @@ public class KaliToolsFragment extends Fragment {
         String rawTarget = targetInput.getText() == null ? "" : targetInput.getText().toString().trim();
         String extra = flagsInput.getText() == null ? "" : flagsInput.getText().toString().trim();
 
-        if (!spec.androidSide && rawTarget.isEmpty()) {
-            Toast.makeText(context, "Enter a target URL, domain, or IP", Toast.LENGTH_SHORT).show();
+        boolean targetOptional = spec.androidSide || "Wifite".equals(spec.title) || "Hashcat".equals(spec.title);
+        if (!targetOptional && rawTarget.isEmpty()) {
+            Toast.makeText(context, "Enter a target URL, domain, IP, or keyword", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -180,17 +201,51 @@ public class KaliToolsFragment extends Fragment {
                 String fuzzUrl = target.contains("FUZZ") ? target : (target.replaceAll("/$", "") + "/FUZZ");
                 return "ffuf -u '" + fuzzUrl
                         + "' -w /usr/share/seclists/Discovery/Web-Content/common.txt -mc 200,301,302,403" + tail;
+            case "Nuclei":
+                return "nuclei -u '" + target + "' -silent" + tail;
             case "WhatWeb":
                 return "whatweb -v '" + target + "'" + tail;
             case "WAFW00F":
                 return "wafw00f '" + target + "'" + tail;
+            case "WPScan":
+                return "wpscan --url '" + target + "' --no-banner" + tail;
+            case "Dirb":
+                return "dirb '" + target + "' -S" + tail;
+            case "Nmap Service":
+                return "nmap -sV -sC -T4 '" + hostOnly + "'" + tail;
+            case "Masscan":
+                return "masscan '" + hostOnly + "' -p1-1000 --rate=500" + tail;
+            case "enum4linux-ng":
+                return "enum4linux-ng -A '" + hostOnly + "'" + tail;
+            case "Responder":
+                return "responder -I " + (hostOnly.isEmpty() ? "wlan0" : hostOnly) + " -A" + tail;
+            case "Bettercap":
+                return "bettercap -eval 'net.probe on; net.show'" + tail;
+            case "SSLScan":
+                return "sslscan --no-colour '" + hostOnly + "'" + tail;
             case "DNSenum":
                 return "dnsenum '" + hostOnly + "'" + tail;
+            case "Fierce":
+                return "fierce --domain '" + hostOnly + "'" + tail;
+            case "theHarvester":
+                return "theHarvester -d '" + hostOnly + "' -b all -l 50" + tail;
             case "TLS Audit":
                 return "openssl s_client -connect '" + hostOnly + ":443' -servername '" + hostOnly
                         + "' </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates" + tail;
             case "Whois/Dig":
                 return "dig ANY '" + hostOnly + "' +noall +answer; whois '" + hostOnly + "' | head -n 40" + tail;
+            case "Wifite":
+                return "wifite --kill" + tail;
+            case "John":
+                return "john '" + target + "'" + tail;
+            case "Hashcat":
+                return target.isEmpty() ? "hashcat --benchmark-all" : "hashcat '" + target + "'" + tail;
+            case "Hydra":
+                return "hydra -h | head -n 25" + (target.isEmpty() ? "" : "; hydra " + target + tail);
+            case "SearchSploit":
+                return "searchsploit '" + target + "'" + tail;
+            case "ProxyChains4":
+                return "proxychains4 curl -s https://ifconfig.me" + tail;
             default:
                 return "id; echo 'Shizuku granted=" + ShizukuHelper.isAvailableAndGranted()
                         + " uid=" + ShizukuHelper.getUid()
