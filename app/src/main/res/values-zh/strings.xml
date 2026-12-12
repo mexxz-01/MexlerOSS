@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StrykerOSS</string>
+    <string name="app_name">MexlerOSS</string>
     <string name="install">安装</string>
     <string name="install2">核心加载中</string>
     <string name="install3">正在安装核心</string>
@@ -928,7 +928,7 @@
     <string name="wpair_status_patched">已修补</string>
     <string name="wpair_status_error">错误</string>
     <string name="wpair_status_paired">已配对</string>
-    <string name="about_title_label" translatable="false">StrykerOSS</string>
+    <string name="about_title_label" translatable="false">MexlerOSS</string>
     <string name="about_tagline">一个免费且开源的移动渗透测试套件，仅供授权测试。</string>
     <string name="about_pill_oss">开源</string>
     <string name="about_pill_root">Root 驱动</string>
@@ -949,12 +949,12 @@
     <string name="about_section_links">官方链接</string>
     <string name="about_section_legal">法律信息</string>
     <string name="about_link_site_label">项目网站</string>
-    <string name="about_link_site_url" translatable="false">stryker.zalexdev.com</string>
+    <string name="about_link_site_url" translatable="false">github.com/mexxz-01/MexlerOSS</string>
     <string name="about_link_github_label">源代码</string>
-    <string name="about_link_github_url" translatable="false">github.com/zalexdev/strykerapp</string>
+    <string name="about_link_github_url" translatable="false">github.com/mexxz-01/MexlerOSS</string>
     <string name="about_oss_licenses_label">开源许可证</string>
     <string name="license_subtitle">基于这些开源项目构建。点按任一条目查看其源码。</string>
-    <string name="about_footer">StrykerOSS — 自由软件 (GNU GPL v3.0) — 仅限授权测试</string>
+    <string name="about_footer">MexlerOSS — 自由软件 (GNU GPL v3.0) — 仅限授权测试</string>
     <string name="shortcut_terminal_short">终端</string>
     <string name="shortcut_terminal_long">打开 Stryker 终端</string>
     <string name="terminal_launcher_label" translatable="false">Stryker 终端</string>
@@ -1302,7 +1302,7 @@
     <string name="vm_usb_pick_title">USB 设备</string>
     <string name="welcome_cta">开始使用</string>
     <string name="welcome_subtitle">用手机做渗透测试。</string>
-    <string name="welcome_title">StrykerOSS</string>
+    <string name="welcome_title">MexlerOSS</string>
     <string name="wifi_pin_source">PIN 码从哪里来？</string>
     <string name="wifi_pin_source_generated">为此 BSSID 生成</string>
     <string name="wifi_pin_source_wordlist">来自 PIN 码字典</string>

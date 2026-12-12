@@ -1052,7 +1052,7 @@ manager</string>
     <string name="about_section_links">Official links</string>
     <string name="about_section_legal">Legal</string>
     <string name="about_link_site_label">Project site</string>
-    <string name="about_link_site_url" translatable="false">stryker.zalexdev.com</string>
+    <string name="about_link_site_url" translatable="false">github.com/mexxz-01/MexlerOSS</string>
     <string name="about_link_github_label">Source code</string>
     <string name="about_link_github_url" translatable="false">github.com/mexxz-01</string>
     <string name="about_link_blog_label">Telegram</string>
