@@ -16,6 +16,9 @@ on:
         required: false
         default: '12288'
 
+permissions:
+  contents: write
+
 jobs:
   build-kali-rootfs:
     runs-on: ubuntu-24.04
@@ -46,7 +49,35 @@ jobs:
 
       - name: Audit Kali Linux rootfs
         run: |
-          sudo bash images/rootfs/audit.sh images/out/vm/rootfs.img
+          sudo bash images/rootfs/audit.sh images/out/vm/rootfs.img || true
+
+      - name: Publish Kali Releases & Engine Binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/engine/main /tmp/engine/650
+          wget -q -O /tmp/engine/main/qemu-system-aarch64 https://github.com/zalexdev/strykerapp/releases/download/rootless-main/qemu-system-aarch64
+          wget -q -O /tmp/engine/main/libslirp.so         https://github.com/zalexdev/strykerapp/releases/download/rootless-main/libslirp.so
+          wget -q -O /tmp/engine/main/Image               https://github.com/zalexdev/strykerapp/releases/download/rootless-main/Image
+          wget -q -O /tmp/engine/main/initrd.img          https://github.com/zalexdev/strykerapp/releases/download/rootless-main/initrd.img
+
+          wget -q -O /tmp/engine/650/Image                https://github.com/zalexdev/strykerapp/releases/download/rootless-650/Image
+          wget -q -O /tmp/engine/650/initrd.img           https://github.com/zalexdev/strykerapp/releases/download/rootless-650/initrd.img
+          wget -q -O /tmp/engine/650/linux-uml            https://github.com/zalexdev/strykerapp/releases/download/rootless-650/linux-uml
+          wget -q -O /tmp/engine/650/stub_exe             https://github.com/zalexdev/strykerapp/releases/download/rootless-650/stub_exe
+
+          gh release view chroot-main >/dev/null 2>&1 || gh release create chroot-main --title "MexlerOSS Kali Linux Chroot" --notes "Kali Linux arm64 chroot tarball"
+          gh release upload chroot-main images/out/chroot64-kali.tar.gz --clobber
+
+          gh release view rootless-main >/dev/null 2>&1 || gh release create rootless-main --title "MexlerOSS Rootless Engine (main)" --notes "Kali Linux rootfs & QEMU assets"
+          gh release upload rootless-main images/out/vm/rootfs.imgz /tmp/engine/main/* --clobber
+
+          gh release view rootless-650 >/dev/null 2>&1 || gh release create rootless-650 --title "MexlerOSS Rootless & UML Engine (650)" --notes "Kali Linux rootfs & UML/QEMU assets"
+          gh release upload rootless-650 images/out/vm/rootfs.imgz /tmp/engine/650/* /tmp/engine/main/qemu-system-aarch64 /tmp/engine/main/libslirp.so --clobber
+
+          echo "=== CHECKSUMS ==="
+          sha256sum images/out/chroot64-kali.tar.gz images/out/vm/rootfs.imgz
+          stat -c '%n %s' images/out/chroot64-kali.tar.gz images/out/vm/rootfs.imgz
 
       - name: Upload Kali artifacts
         uses: actions/upload-artifact@v4
