@@ -849,6 +849,7 @@ public class MainActivity extends AppCompatActivity {
             if (itemId == R.id.dasboard_item) return new Dashboard();
             if (itemId == R.id.arsenal_item) return new ArsenalFragment();
             if (itemId == R.id.manager_item) return new CoreManager();
+            if (itemId == R.id.kali_tools_item) return new com.zalexdev.stryker.kalitools.KaliToolsFragment();
             if (itemId == R.id.nuclei_item) return new InstallNuclei();
             if (itemId == R.id.hs_item) return new HandshakeStorage();
             if (itemId == R.id.metasploit_item) return new InstallMetasploit();
@@ -915,6 +916,7 @@ public class MainActivity extends AppCompatActivity {
         m.put(R.id.vnc_item,          new DrawerSpec("VNC desktop",      R.drawable.vnc,         0xFF5E35B1));
         m.put(R.id.usb_arsenal_item,  new DrawerSpec("USB Arsenal",      R.drawable.usb,         0xFF1565C0));
         m.put(R.id.manager_item,      new DrawerSpec("Core manager",     R.drawable.tune,        0xFF5E35B1));
+        m.put(R.id.kali_tools_item,   new DrawerSpec("Kali Recon Hub",   R.drawable.webscan,     0xFF00ACC1));
         m.put(R.id.about_item,        new DrawerSpec("About",            R.drawable.info_outlined, 0xFF1565C0));
         return m;
     }

@@ -254,6 +254,10 @@
             layout="@layout/drawer_row" />
 
         <include
+            android:id="@+id/kali_tools_item"
+            layout="@layout/drawer_row" />
+
+        <include
             android:id="@+id/about_item"
             layout="@layout/drawer_row" />
 
