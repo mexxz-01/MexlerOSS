@@ -1,0 +1,59 @@
+name: Build Kali Linux Rootfs & VM Image
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Kali suite'
+        required: false
+        default: 'kali-rolling'
+      mirror:
+        description: 'Kali mirror URL'
+        required: false
+        default: 'http://http.kali.org/kali'
+      size_mb:
+        description: 'Pre-shrink ext4 image size (MB)'
+        required: false
+        default: '12288'
+
+jobs:
+  build-kali-rootfs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            debootstrap qemu-user-static binfmt-support e2fsprogs \
+            gzip tar wget ca-certificates
+
+      - name: Register qemu-aarch64 binfmt
+        run: |
+          sudo docker run --privileged --rm tonistiigi/binfmt --install arm64 || \
+            sudo systemctl restart binfmt-support
+
+      - name: Build Kali Linux arm64 rootfs
+        env:
+          SUITE: ${{ github.event.inputs.suite || 'kali-rolling' }}
+          MIRROR: ${{ github.event.inputs.mirror || 'http://http.kali.org/kali' }}
+          SIZE_MB: ${{ github.event.inputs.size_mb || '12288' }}
+        run: |
+          sudo -E bash images/rootfs/build.sh
+
+      - name: Audit Kali Linux rootfs
+        run: |
+          sudo bash images/rootfs/audit.sh images/out/vm/rootfs.img
+
+      - name: Upload Kali artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mexleross-kali-arm64
+          path: |
+            images/out/chroot64-kali.tar.gz
+            images/out/vm/rootfs.imgz
+            images/out/artifacts.tsv
+          retention-days: 30
